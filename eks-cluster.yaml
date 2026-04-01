@@ -1,0 +1,28 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: vllm-eks-cluster
+  region: ap-south-1
+  version: "1.30"
+
+iam:
+  withOIDC: true
+
+managedNodeGroups:
+  - name: cpu-node
+    instanceType: t3.xlarge
+    desiredCapacity: 1
+    minSize: 1
+    maxSize: 1
+    volumeSize: 50
+    labels:
+      role: worker
+    tags:
+      project: vllm-llmops
+    # t3.xlarge: 4 vCPU, 16 GB RAM -- ~$0.17/hr in ap-south-1
+
+addons:
+  - name: vpc-cni
+  - name: coredns
+  - name: kube-proxy
